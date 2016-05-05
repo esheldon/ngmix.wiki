@@ -1,7 +1,8 @@
 ## Example using EM
 
-We will use a helper class `EMRunner`. We assume the user already
-has an `Observation`
+We will use a helper class `EMRunner`, which will generate full
+gaussian mixture guesses based on a guess for the size. We assume
+the user already has an `Observation`
 ```python
 import ngmix
 from ngmix.bootstrap import EMRunner
