@@ -17,16 +17,27 @@ runner=EMRunner(obs, Tguess, ngauss, em_pars):
 
 runner.go(ntry=ntry)
 
-# get a ngmix.GMix object
-gmix=runner.get_gmix()
+res=runner.get_result()
+print("""
+flags: %(flags)d
+numiter: %(numiter)d
+fdiff: %(fdiff)g
+""" % res)
 
-# get the full parametrization as an array.  Note EM does
-# not normalize the p values to give the total
-# flux
-#
-# [ p1, row1, col1, irr1, irc1, icc1,
-#   p2, row2, col2, irr2, irc2, icc2,
-#   p3, row3, col3, irr3, irc3, icc3 ]
+if res['flags'] != 0:
+    print("an error occured with flags:",res['flags'])
+else:
 
-pars=gmix.get_full_pars()
+    # get a ngmix.GMix object
+    gmix=runner.get_gmix()
+
+    # get the full parametrization as an array.  Note EM does
+    # not normalize the p values to give the total
+    # flux
+    #
+    # [ p1, row1, col1, irr1, irc1, icc1,
+    #   p2, row2, col2, irr2, irc2, icc2,
+    #   p3, row3, col3, irr3, irc3, icc3 ]
+
+    pars=gmix.get_full_pars()
 ```
