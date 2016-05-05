@@ -7,10 +7,10 @@ the user already has an `Observation`
 import ngmix
 from ngmix.bootstrap import EMRunner
 
-ngauss=3    # number of gaussians to fit
-Tguess=4.0  # Ixx+Iyy in units defined by the wcs
-ntry=5      # how many times to try with different random
-            # guesses based on Tguess
+ngauss = 3    # number of gaussians to fit
+Tguess = 4.0  # Ixx+Iyy in units defined by the wcs
+ntry   = 5    # how many times to try with different random
+              # guesses based on Tguess
 
 em_pars={'maxiter':1000, 'tol':1.0e-6}
 
