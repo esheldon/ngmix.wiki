@@ -13,7 +13,7 @@ ntry=5      # how many times to try with different random
 
 em_pars={'maxiter':1000, 'tol':1.0e-6}
 
-runner=EMRunner(self, obs, Tguess, ngauss, em_pars):
+runner=EMRunner(obs, Tguess, ngauss, em_pars):
 
 runner.go(ntry=ntry)
 
