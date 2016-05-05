@@ -14,19 +14,19 @@ ntry   = 5    # how many times to try with different random
 
 em_pars={'maxiter':1000, 'tol':1.0e-6}
 
-runner=EMRunner(obs, Tguess, ngauss, em_pars):
+runner=EMRunner(obs, Tguess, ngauss, em_pars)
 
 runner.go(ntry=ntry)
 
 res=runner.get_result()
 print("""
-flags: %(flags)d
+flags:   %(flags)d
 numiter: %(numiter)d
-fdiff: %(fdiff)g
+fdiff:   %(fdiff)g
 """ % res)
 
 if res['flags'] != 0:
-    print("an error occured with flags:",res['flags'])
+    print('an error occured with flags:',res['flags'])
 else:
 
     # get a ngmix.GMix object
