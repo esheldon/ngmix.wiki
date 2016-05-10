@@ -18,7 +18,8 @@ runner=EMRunner(obs, Tguess, ngauss, em_pars)
 
 runner.go(ntry=ntry)
 
-res=runner.get_result()
+fitter=runner.get_fitter()
+res=fitter.get_result()
 print("""
 flags:   %(flags)d
 numiter: %(numiter)d
