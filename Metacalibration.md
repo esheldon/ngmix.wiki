@@ -17,7 +17,7 @@ noshear: deconvolved and reconvolved, but not sheared
 This can be accomplished with this simple code.
 Suppose you have an `ngmix.Observation` object representing
 an image of a galaxy, with associated PSF (see 
-[basic fitting](https://github.com/esheldon/ngmix/wiki/Basic-fitting)
+[basic fitting](https://github.com/esheldon/ngmix/wiki/Basic-fitting))
 ```python
 import ngmix
 
