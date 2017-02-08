@@ -28,17 +28,17 @@ The `obsdict` is a dictionary holding `ngmix.Observation` for each of
 the requested image types. One can then perform fits on
 each of these images, and calculate the shear response.
 ```python
-    results={}
-    for key in odict:
-        mobs = odict[key]
-        fitter=... # use your favorite fitter
-        res=fitter.get_result()
-        results[key] = res
+results={}
+for key in odict:
+    mobs = odict[key]
+    fitter=... # use your favorite fitter
+    res=fitter.get_result()
+    results[key] = res
 
-    # calculate response R11. The shear by default
-    # is 0.01, so dgamma=0.02
-    R11 = (results['1p']['g'][0] - results['1m']['g'][0])/0.02
-    # etc.
+# calculate response R11. The shear by default
+# is 0.01, so dgamma=0.02
+R11 = (results['1p']['g'][0] - results['1m']['g'][0])/0.02
+# etc.
 ```
 
 You can also use a bootstrapper.  For example using the
