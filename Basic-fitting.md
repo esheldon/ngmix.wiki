@@ -43,14 +43,13 @@ psf_gmix=ngmix.GMixModel(psf_pars,"gauss")
 # convolution with the PSF
 gmix=gmix0.convolve(psf_gmix)
 
-# render a simulated image, integrating the model over the pixels
-# using 10-point Gauss-Legendre integration
+# render a simulated image
 
 dims=[32,32]
-image0=gmix.make_image(dims, npoints=10, jacobian=gal_jacob)
+image0=gmix.make_image(dims, jacobian=gal_jacob)
 
 psf_dims=[24,24]
-psf_im=psf_gmix.make_image(psf_dims, npoints=10, jacobian=psf_jacob)
+psf_im=psf_gmix.make_image(psf_dims, jacobian=psf_jacob)
 
 # add some noise to the galaxy image
 
