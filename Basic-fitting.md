@@ -137,3 +137,46 @@ mb_obs_list.append( obs_list_z )
 
 fitter=LMSimple(mb_obs_list, model)
 ```
+# Priors
+You may want to apply a prior on the parameters.  This can be useful for stabilizing the fit.  Here is an example
+```python
+# prior on ellipticity.  The details may not matter for some
+# situations like shear fitting, as long
+# as it regularizes the fit.  This one is from Bernstein & Armstrong 2014
+
+g_sigma = 0.3
+g_prior = ngmix.priors.GPriorBA(g_sigma)
+
+# 2-d gaussian prior on the center
+# row and column center (relative to the center of the jacobian, which would be zero)
+# and the sigma of the gaussians
+
+# units same as jacobian, probably arcsec
+row, col = 0.0, 0.0
+row_sigma, col_sigma = 0.263, 0.263 # pixel size of DES
+cen_prior = ngmix.priors.CenPrior(row, col, row_sigma, col_sigma)
+
+# T prior.  This one is flat, but another uninformative you might
+# try is the two-sided error function (TwoSidedErf).  There
+# are also plenty of informative priors available, or "roll you own".
+
+Tminval = -10.0 # arcsec squared
+Tmaxval = 1.e6
+T_prior = ngmix.priors.FlatPrior(Tminval, Tmaxval)
+
+# similar for flux.  Make sure the bounds make sense for
+# your images
+
+Fminval = -1.e4
+Fmaxval = 1.e9
+F_prior = ngmix.priors.FlatPrior(Fminval, Fmaxval)
+
+# now make a joint prior.  This one takes priors
+# for each parameter separately
+prior = ngmix.joint_prior.PriorSimpleSep(
+    cen_prior,
+    g_prior,
+    T_prior,
+    F_prior,
+)
+```
