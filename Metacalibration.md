@@ -80,7 +80,7 @@ boot.fit_metacal(
 metacal_res = self.mcal_boot.get_metacal_result()
 
 ```
-Note the keyword `prior=` has been sent here.  That is technically optional, but in practice it is needed because a prior on the likelihood stabilizes the fit, and metacal requires a stable fit.  An "informative" prior is needed on the ellipticity for sure. This does not have to match the real distribution of ellipticities, it just needs to be well behaved (see below for an example that works fine).  An informative prior may also be useful for the center.  Uninformative priors can be used on the size and flux.  Note that making a prior informative will never cause harm as long as it doesn't make the fit less stable; t just may cause more work for you to decide what to use.
+Note the keyword `prior=` has been sent here.  That is technically optional, but in practice it is needed because a prior on the likelihood stabilizes the fit, and metacal requires a stable fit.  An "informative" prior is needed on the ellipticity for sure. This does not have to match the real distribution of ellipticities, it just needs to be well behaved (see below for an example that works fine).  An informative prior may also be useful for the center.  Uninformative priors can be used on the size and flux.  Note that making a prior informative will never cause harm as long as it doesn't make the fit less stable; it just may cause you a little more work to decide exactly what to use.
 
 Here is an example
 ```python
