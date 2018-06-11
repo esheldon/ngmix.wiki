@@ -116,14 +116,14 @@ cen_prior = ngmix.priors.CenPrior(row, col, row_sigma, col_sigma)
 # T prior.  This one is flat, but another uninformative you might
 # try is the two-sided error function (TwoSidedErf)
 
-Tminval = -10.0 # arcsec
+Tminval = -10.0 # arcsec squared
 Tmaxval = 1.e6
 T_prior = ngmix.priors.FlatPrior(Tminval, Tmaxval)
 
 # similar for flux.  Make sure the bounds make sense for
 # your images
 
-Fminval = -1.e4 # arcsec
+Fminval = -1.e4
 Fmaxval = 1.e9
 F_prior = ngmix.priors.FlatPrior(Fminval, Fmaxval)
 
