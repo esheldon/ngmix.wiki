@@ -92,12 +92,12 @@ g_prior = ngmix.priors.GPriorBA(g_sigma)
 
 # 2-d gaussian prior on the center
 # row and column center (relative to the center of the jacobian, which would be zero)
-# and width is the sigma of the gaussians
+# and the sigma of the gaussians
 
 # units same as jacobian, probably arcsec
 row, col = 0.0, 0.0
-row_width = 0.263, 0.263 # pixel size of DES
-cen_prior = ngmix.priors.CenPrior(row, col, row_width, col_width)
+row_sigma, col_sigma = 0.263, 0.263 # pixel size of DES
+cen_prior = ngmix.priors.CenPrior(row, col, row_sigma, col_sigma)
 
 # T prior.  This one is flat, but another uninformative you might
 # try is the two-sided error function (TwoSidedErf)
