@@ -179,4 +179,7 @@ prior = ngmix.joint_prior.PriorSimpleSep(
     T_prior,
     F_prior,
 )
+
+# now use the prior in a fit
+fitter=LMSimple(obs,'exp', prior=prior)
 ```
