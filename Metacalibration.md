@@ -9,7 +9,7 @@ The simplest approach is to use a symmetric gaussian for
 the reconvolution kernel.  This forces the PSF to be circular,
 so no corrections for additive bias need be applied.  The parameters
 of this Gaussian are chosen automatically within the code
-such that the new PSF is strictly smaller (larger in K space) which
+such that the new PSF is strictly larger (smaller in K space) which
 avoids problems with noise amplification in the deconvolution.
 
 In that case only 5 images are required:
