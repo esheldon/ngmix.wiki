@@ -45,6 +45,7 @@ for key in odict:
 # calculate response R11. The shear by default
 # is 0.01, so dgamma=0.02
 R11 = (results['1p']['g'][0] - results['1m']['g'][0])/0.02
+R22 = (results['2p']['g'][1] - results['2m']['g'][1])/0.02
 # etc.
 ```
 
