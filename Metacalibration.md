@@ -28,12 +28,12 @@ an image of a galaxy, with associated PSF (see
 ```python
 import ngmix
 
-types=['noshear','1p','1m','2p','2m']
-obsdict = ngmix.metacal.get_all_metacal(obs, types=types, psf='gauss')
+obsdict = ngmix.metacal.get_all_metacal(obs, psf='gauss')
 ```
 The `obsdict` is a dictionary holding `ngmix.Observation` for each of
-the requested image types. One can then perform fits on
-each of these images, and calculate the shear response.
+the requested image types. Note by sending psf='gauss' the minimal image
+set listed above is returned `['noshear','1p','1m','2p','2m']`.  One can then
+perform fits on each of these images, and calculate the shear response.
 ```python
 results={}
 for key in odict:
@@ -48,6 +48,11 @@ R11 = (results['1p']['g'][0] - results['1m']['g'][0])/0.02
 R22 = (results['2p']['g'][1] - results['2m']['g'][1])/0.02
 # etc.
 ```
+
+A similar approach is to use `psf='fitgauss'` which fits the psf with
+a gaussian and then "dilates" that psf to be larger and round.  This
+is generally less noisy than the `psf='gauss'` approach but may not
+work well for some psfs.
 
 You can also use a bootstrapper to make the process simpler.  For example using the
 maximum likelihood bootstrapper to generate the sheared images, and
