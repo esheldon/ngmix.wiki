@@ -1,0 +1,2 @@
+* Example of fitting an exponential disk: [fitting.py](https://github.com/esheldon/ngmix/blob/master/examples/fitting/fitting.py)
+* Example of fitting a bulge/disk disk: [fitting_bd_empsf.py](https://github.com/esheldon/ngmix/blob/master/examples/fitting/fitting_bd_empsf.py)
