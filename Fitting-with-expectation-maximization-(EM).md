@@ -1,0 +1,3 @@
+* Example script with EM: [em_1gauss.py](https://github.com/esheldon/ngmix/blob/master/examples/em/em_1gauss.py)
+* Example script with EM fitting 2 gaussians: [em_2gauss.py](https://github.com/esheldon/ngmix/blob/master/examples/em/em_2gauss.py)
+* Example script with EM fitting 2 gaussians including a PSF model: [em_2gauss_psf.py](https://github.com/esheldon/ngmix/blob/master/examples/em/em_2gauss_psf.py)
